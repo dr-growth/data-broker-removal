@@ -1,0 +1,44 @@
+{
+  "_comment": "Generic data-broker opt-out registry. No PII. Safe to share/commit. Sourced from yaelwrites/Big-Ass-Data-Broker-Opt-Out-List + direct verification (2026-03-16). Re-verify URLs each run; brokers move pages.",
+  "version": "2026-06-05",
+  "phone_hygiene": [
+    {"step": "Register every phone number at the National Do Not Call Registry", "url": "https://donotcall.gov"},
+    {"step": "iPhone: Settings > Apps > Phone > Silence Unknown Callers = ON", "url": ""},
+    {"step": "Carrier spam filter: AT&T ActiveArmor / Verizon Call Filter / T-Mobile Scam Shield (free tier)", "url": ""}
+  ],
+  "clusters": {
+    "peopleconnect": {
+      "label": "PeopleConnect suppression center",
+      "url": "https://suppression.peopleconnect.us/login",
+      "covers": ["Intelius", "TruthFinder", "InstantCheckmate", "Zabasearch", "Addresses.com"],
+      "note": "ONE suppression account here removes all listed sites. Needs name + DOB. ~7-14 days.",
+      "fields": ["name", "dob", "email"]
+    }
+  },
+  "brokers": [
+    {"name": "Spokeo", "method": "form", "url": "https://www.spokeo.com/optout", "fields": ["profile_url", "email"], "verify": "email-link", "time": "24-48h", "priority": 1, "notes": "Search yourself first to get profile URL. May reappear -- recheck."},
+    {"name": "BeenVerified", "method": "form", "url": "https://www.beenverified.com/app/optout/search", "fields": ["name", "email"], "verify": "email-link", "time": "24-48h", "priority": 1, "notes": "Two opt-outs: people-search AND property/address (beenverified.com/app/optout/address-search). One per email."},
+    {"name": "WhitePages", "method": "phone", "url": "https://www.whitepages.com/suppression-requests", "fields": ["phone"], "verify": "voice-call-code", "time": "24-48h", "priority": 1, "notes": "Automated voice call gives a 4-digit code. WhitePages Premium is a separate opt-out."},
+    {"name": "Radaris", "method": "email", "url": "https://radaris.com/control-privacy", "email": "customer-service@radaris.com", "fields": ["name", "phone", "addresses", "profile_url"], "verify": "email-reply", "time": "3-7d", "priority": 2, "notes": "Form notoriously broken -- email is the reliable path. May need follow-ups."},
+    {"name": "Intelius", "method": "cluster", "cluster": "peopleconnect", "url": "https://suppression.peopleconnect.us/login", "fields": ["name", "dob", "email"], "verify": "account", "time": "7-14d", "priority": 1, "notes": "Covered by PeopleConnect cluster."},
+    {"name": "FastPeopleSearch", "method": "form", "url": "https://www.fastpeoplesearch.com/optout", "fields": ["name", "address"], "verify": "captcha", "time": "24-48h", "priority": 1, "notes": "Search yourself first, solve captcha. Straightforward."},
+    {"name": "TruthFinder", "method": "cluster", "cluster": "peopleconnect", "url": "https://suppression.peopleconnect.us/login", "fields": ["name", "dob", "email"], "verify": "account", "time": "7-14d", "priority": 2, "notes": "Covered by PeopleConnect cluster."},
+    {"name": "MyLife", "method": "form-or-email", "url": "https://www.mylife.com/ccpa/index.pubview", "email": "privacy@mylife.com", "fields": ["name", "phone", "addresses", "profile_url"], "verify": "email-reply", "time": "7-14d", "priority": 1, "notes": "CCPA form OR email. Explicitly request removal of the Reputation Score. Aggressive upseller."},
+    {"name": "InstantCheckmate", "method": "cluster", "cluster": "peopleconnect", "url": "https://suppression.peopleconnect.us/login", "fields": ["name", "dob", "email"], "verify": "account", "time": "7-14d", "priority": 2, "notes": "Covered by PeopleConnect cluster."},
+    {"name": "PeopleFinder", "method": "form", "url": "https://www.peoplefinder.com/optout.php", "email": "privacy@peoplefinder.com", "fields": ["name", "email", "address", "dob"], "verify": "form", "time": "7-14d", "priority": 2, "notes": "If form 404s, email privacy@peoplefinder.com with full name, address, DOB."},
+    {"name": "USPhoneBook", "method": "form", "url": "https://www.usphonebook.com/opt-out/", "fields": ["phone"], "verify": "none", "time": "24-72h", "priority": 1, "notes": "Search your phone number, select listing, opt out."},
+    {"name": "Zabasearch", "method": "cluster", "cluster": "peopleconnect", "url": "https://www.zabasearch.com/privacy", "fields": ["name", "dob", "email"], "verify": "account", "time": "7-14d", "priority": 2, "notes": "Powered by Intelius. Covered by PeopleConnect cluster."},
+    {"name": "ThatsThem", "method": "form", "url": "https://thatsthem.com/optout", "fields": ["name", "email", "phone", "address"], "verify": "none", "time": "5-7d", "priority": 2, "notes": "Separate opt-out per record variation found."},
+    {"name": "Nuwber", "method": "form", "url": "https://nuwber.com/removal/link", "email": "support@nuwber.com", "fields": ["name", "state", "profile_url"], "verify": "form", "time": "3-7d", "priority": 2, "notes": "Filter by state. If form fails, email support@nuwber.com with screenshot."},
+    {"name": "ClustrMaps", "method": "form", "url": "https://clustrmaps.com/bl/opt-out", "email": "support@clustrmaps.com", "fields": ["email", "address"], "verify": "email-link", "time": "3-7d", "priority": 2, "notes": "Search yourself, remove associated addresses/names."},
+    {"name": "PublicRecordsNow", "method": "form", "url": "https://www.publicrecordsnow.com/optout", "email": "privacy@publicrecordsnow.com", "fields": ["name", "email", "address"], "verify": "form", "time": "7-14d", "priority": 3, "notes": "If no form, email privacy@publicrecordsnow.com or submit CCPA request."},
+    {"name": "Addresses.com", "method": "cluster", "cluster": "peopleconnect", "url": "https://www.addresses.com/optout", "fields": ["name", "dob", "email"], "verify": "account", "time": "7-14d", "priority": 3, "notes": "Same parent as Intelius. Covered by PeopleConnect cluster."},
+    {"name": "AnyWho", "method": "form", "url": "https://www.anywho.com/optout", "fields": ["name", "phone"], "verify": "none", "time": "3-7d", "priority": 2, "notes": "Powered by WhitePages data -- do the WhitePages suppression too."},
+    {"name": "PeopleLooker", "method": "form", "url": "https://www.peoplelooker.com/opt-out", "email": "support@peoplelooker.com", "fields": ["name", "email"], "verify": "email-link", "time": "7-14d", "priority": 2, "notes": "Same parent as BeenVerified. Email support if form 403s."},
+    {"name": "CheckPeople", "method": "form", "url": "https://checkpeople.com/opt-out", "fields": ["name", "dob"], "verify": "form", "time": "3-7d", "priority": 3, "notes": "Submit Right-to-Know first to see your data, then opt out."}
+  ],
+  "escalation": {
+    "ftc": "https://reportfraud.ftc.gov",
+    "note": "If a broker ignores a valid request, file with the FTC and your state AG consumer-protection office. Citing CCPA only applies if you are a California resident."
+  }
+}

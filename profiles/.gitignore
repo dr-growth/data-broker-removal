@@ -1,0 +1,3 @@
+# Filled profiles contain PII. The template is the only shareable file here.
+*.profile.md
+!profile.template.md

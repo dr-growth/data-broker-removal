@@ -1,0 +1,14 @@
+# Personal data -- NEVER commit
+profiles/*.profile.md
+!profiles/profile.template.md
+output/
+logs/
+config/
+
+# Superseded local scaffolding (kept on disk, not shipped)
+tracker/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
